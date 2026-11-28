@@ -18,8 +18,8 @@ exports.handler = async function (event) {
 
     try {
         const body = JSON.parse(event.body || "{}");
-        const modelesAutorises = ["gemini-3.0-flash"];
-        const modele = modelesAutorises.includes(body.model) ? body.model : "gemini-3.0-flash";
+        const modelesAutorises = ["gemini-3.8-flash"];
+        const modele = modelesAutorises.includes(body.model) ? body.model : "gemini-3.8-flash";
 
         const url =
             "https://generativelanguage.googleapis.com/v1beta/models/" +
