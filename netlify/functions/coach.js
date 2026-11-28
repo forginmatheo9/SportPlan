@@ -18,13 +18,40 @@ exports.handler = async function (event) {
 
     try {
         const body = JSON.parse(event.body || "{}");
-        const modelesAutorises = ["gemini-3.8-flash"];
-        const modele = modelesAutorises.includes(body.model) ? body.model : "gemini-3.8-flash";
+       const modelesSecours = [
+            "gemini-3.8-flash",
+            "gemini-3.8-flash",
+            "gemini-flash-latest",
+            "gemini-2.5-flash-lite"
+        ];
 
-        const url =
-            "https://generativelanguage.googleapis.com/v1beta/models/" +
-            encodeURIComponent(modele) +
-            ":generateContent?key=" +
+        let modele = modelesSecours[0];
+        let reponse;
+
+        for (let i = 0; i < modelesSecours.length; i++) {
+            modele = modelesSecours[i];
+            const url =
+                "https://generativelanguage.googleapis.com/v1beta/models/" +
+                encodeURIComponent(modele) +
+                ":generateContent?key=" +
+                encodeURIComponent(apiKey);
+
+            reponse = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    systemInstruction: body.systemInstruction,
+                    contents: body.contents,
+                    generationConfig: body.generationConfig
+                })
+            });
+
+            if (reponse.ok) break;
+            if (![404, 429, 500, 503].includes(reponse.status)) break;
+            if (i < modelesSecours.length - 1) {
+                await new Promise((r) => setTimeout(r, 1200));
+            }
+        }
             encodeURIComponent(apiKey);
 
         const reponse = await fetch(url, {
