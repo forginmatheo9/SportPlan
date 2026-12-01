@@ -4,7 +4,7 @@
     // Optionnel : renseigne tes identifiants publics Supabase ici pour pré-remplir tous tes appareils
     const DEFAULT_SUPABASE_URL = "https://vglyebmpseqerizmirvw.supabase.co";
     const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_Vrk-w5gN81sEjX-hVtQmog_XjRlGByr";
-    const STRIPE_PAYMENT_LINK = ""; // On y collera ton lien Stripe Checkout juste après
+    const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/test_00w9AT15UgRh2V9cHw7Re00"; // On y collera ton lien Stripe Checkout juste après
     const KEYS = {
         workouts: "sportplan_workouts_v2",
         profile: "sportplan_profile_v2",
